@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A simple todo app: add, edit, complete and delete tasks. Saved in your browser." />
+    <meta name="theme-color" content="#1e88e5" />
+    <title>Todo App</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e88e5'/%3E%3Cpath d='M18 33l9 9 19-20' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./main.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <!-- Form -->
+      <section class="panel" aria-labelledby="app-title">
+        <header class="brand">
+          <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="currentColor" />
+            <path
+              d="M18 33l9 9 19-20"
+              fill="none"
+              stroke="#fff"
+              stroke-width="6"
+              stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          <h1 id="app-title">Todo App</h1>
+        </header>
+
+        <form class="form" id="todo-form" novalidate>
+          <div class="field">
+            <label for="title-input">Title</label>
+            <input
+              type="text"
+              id="title-input"
+              name="title"
+              placeholder="e.g. Finish the report"
+              maxlength="50"
+              autocomplete="off"
+              dir="auto"
+              aria-describedby="title-error" />
+            <p class="error" id="title-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="description-input">Description</label>
+            <input
+              type="text"
+              id="description-input"
+              name="description"
+              placeholder="A few words about it"
+              maxlength="50"
+              autocomplete="off"
+              dir="auto"
+              aria-describedby="description-error" />
+            <p class="error" id="description-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="date-input">Date</label>
+            <input
+              type="date"
+              id="date-input"
+              name="date"
+              aria-describedby="date-error" />
+            <p class="error" id="date-error" hidden></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary" id="submit-btn">
+              Add todo
+            </button>
+            <button type="button" class="btn btn--ghost" id="cancel-btn" hidden>
+              Cancel
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- List -->
+      <section class="panel" aria-labelledby="list-title">
+        <div class="list-head">
+          <div>
+            <h2 id="list-title">Your todos</h2>
+            <p class="stats" id="stats">No todos yet</p>
+          </div>
+          <button
+            type="button"
+            class="btn btn--small btn--outline-danger"
+            id="clear-all-btn"
+            disabled>
+            Delete all
+          </button>
+        </div>
+        <div class="progress" aria-hidden="true">
+          <span id="progress-bar"></span>
+        </div>
+
+        <ul class="todo-list" id="todo-list"></ul>
+
+        <p class="empty" id="empty-state">
+          Nothing here yet. Add your first todo above.
+        </p>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <template id="todo-template">
+      <li class="todo-item">
+        <input type="checkbox" class="todo-check" />
+        <div class="todo-body">
+          <h3 class="todo-title" dir="auto"></h3>
+          <p class="todo-desc" dir="auto"></p>
+          <p class="todo-meta">
+            <time class="todo-date"></time>
+            <span class="badge" hidden>Overdue</span>
+          </p>
+        </div>
+        <div class="todo-actions">
+          <button
+            type="button"
+            class="btn btn--small btn--edit"
+            data-action="edit">
+            Edit
+          </button>
+          <button
+            type="button"
+            class="btn btn--small btn--danger"
+            data-action="delete">
+            Delete
+          </button>
+        </div>
+      </li>
+    </template>
+  </body>
+</html>
